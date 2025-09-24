@@ -21,6 +21,6 @@ ENV PATH="/home/appuser/.local/bin:$PATH"
 # Install project dependencies using uv
 RUN uv sync --frozen
 
-ENTRYPOINT ["uv", "run", "mcp-proxy", "--port=8000", "uv", "run", "mcp-server-ds"]
+ENTRYPOINT ["uv", "run", "mcp-proxy", "--host=0.0.0.0", "--port=8000", "uv", "run", "mcp-server-ds"]
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD ps aux | grep -q mcp-server-ds || exit 1
